@@ -1,0 +1,32 @@
+DATA SOURCES — Data Wrangling Project (TB burden vs. population)
+================================================================
+
+The raw datasets are included directly in this zip (in the data/ folder),
+so no download is required to run the notebook. Original public sources:
+
+1) WHO Tuberculosis dataset  (gathering method: PROGRAMMATIC DOWNLOAD via requests)
+   URL: https://raw.githubusercontent.com/tidyverse/tidyr/main/data-raw/who.csv
+   Saved locally as: data/raw_who_tb.csv
+   Rows x Cols: 7240 x 60 | 219 countries | years 1980-2013
+   (Origin: World Health Organization Global Tuberculosis Report, distributed
+    with the tidyverse/tidyr project.)
+
+2) World Population dataset  (gathering method: SQL DATABASE EXTRACTION)
+   URL: https://raw.githubusercontent.com/tidyverse/tidyr/main/data-raw/population.csv
+   Saved locally as: data/raw_population.csv
+   Loaded into SQLite database: data/population.db  (table: population)
+   Gathered in the notebook with: SELECT country, year, population FROM population;
+   Rows x Cols: 4060 x 3 | 219 countries | years 1995-2013
+
+Shared merge keys: country + year
+
+FILES IN THIS SUBMISSION
+------------------------
+Data_Wrangling_Project_Starter.ipynb   Completed, executed notebook
+data/raw_who_tb.csv                     Raw dataset 1 (before cleaning)
+data/raw_population.csv                 Raw dataset 2 (before cleaning)
+data/population.db                      Raw SQLite store (source for SQL gathering)
+data/cleaned_tb_tidy.csv                Cleaned tidy TB data (type/sex/age long form)
+data/cleaned_tb_population.csv          FINAL cleaned + merged analysis dataset
+data/cleaned_data.db                    Cleaned SQLite store (tables: tb_population, tb_tidy)
+datasets_links.txt                      This file
